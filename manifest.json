@@ -1,0 +1,14 @@
+{
+  "name": "배달 장부",
+  "short_name": "배달 장부",
+  "description": "쿠팡이츠·배민 수입과 배달 동선을 이 기기에 기록합니다.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3efe6",
+  "theme_color": "#1e3a5f",
+  "lang": "ko",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

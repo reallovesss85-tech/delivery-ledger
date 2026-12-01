@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1e3a5f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="배달 장부">
+  <meta name="description" content="쿠팡이츠·배민 수입과 배달 동선을 이 기기에만 기록합니다.">
+  <title>배달 장부</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon.svg">
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar-row">
+        <h1 class="brand">배달 장부</h1>
+        <button type="button" class="icon-btn" id="btn-settings" aria-label="설정">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9c.3.7 1 1.1 1.5 1.1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="date-nav" id="date-nav">
+        <button type="button" class="icon-btn" id="btn-prev" aria-label="이전">‹</button>
+        <button type="button" class="date-label" id="date-label" aria-label="오늘로 이동"></button>
+        <button type="button" class="icon-btn" id="btn-next" aria-label="다음">›</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="view" id="view-day" data-view="day"></section>
+      <section class="view is-hidden" id="view-week" data-view="week" hidden></section>
+      <section class="view is-hidden" id="view-month" data-view="month" hidden></section>
+    </main>
+
+    <nav class="tabbar" aria-label="보기 전환">
+      <button type="button" class="tab is-active" data-view="day">오늘</button>
+      <button type="button" class="tab" data-view="week">주간</button>
+      <button type="button" class="tab" data-view="month">월간</button>
+    </nav>
+  </div>
+
+  <dialog class="sheet" id="dlg-permission">
+    <form method="dialog" class="sheet-body">
+      <h2>위치 권한이 필요해요</h2>
+      <p>배달 동선을 이 기기에만 기록합니다. 서버로 보내지 않아요.</p>
+      <div class="sheet-actions">
+        <button type="submit" class="btn ghost" value="cancel">나중에</button>
+        <button type="button" class="btn primary" id="btn-allow-geo">위치 허용하기</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="sheet" id="dlg-settings">
+    <form method="dialog" class="sheet-body">
+      <h2>설정 · 데이터</h2>
+      <p class="muted">모든 수입과 동선은 이 브라우저의 저장 공간에만 남습니다. 기기를 바꾸거나 데이터를 지우면 없어지니, 가끔 내보내 두세요.</p>
+      <div class="sheet-stack">
+        <button type="button" class="btn" id="btn-export">데이터 내보내기</button>
+        <button type="button" class="btn" id="btn-import">데이터 가져오기</button>
+        <button type="button" class="btn danger" id="btn-clear">모든 기록 삭제</button>
+      </div>
+      <div class="sheet-actions">
+        <button type="submit" class="btn primary" value="close">닫기</button>
+      </div>
+    </form>
+  </dialog>
+
+  <input type="file" id="import-file" accept="application/json,.json" hidden>
+
+  <script src="vendor/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
